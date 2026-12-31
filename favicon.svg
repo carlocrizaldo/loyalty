@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Coffee Rewards">
+  <rect width="512" height="512" rx="112" fill="#78350f"/>
+  <g fill="#fffbeb">
+    <path d="M220 204h144l-22 148H244z"/>
+    <rect x="120" y="361" width="256" height="20" rx="10"/>
+    <path d="M372 228h14a44 44 0 0 1 44 44 44 44 0 0 1-44 44h-24l6-22h18a22 22 0 0 0 0-44h-20z"/>
+  </g>
+  <g stroke="#f59e0b" stroke-width="14" stroke-linecap="round" fill="none">
+    <path d="M226 172c12-14-12-26 0-40"/>
+    <path d="M272 168c12-14-12-26 0-40"/>
+    <path d="M318 172c12-14-12-26 0-40"/>
+  </g>
+</svg>
