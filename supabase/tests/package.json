@@ -1,0 +1,12 @@
+{
+  "name": "loyalty-db-tests",
+  "private": true,
+  "type": "module",
+  "description": "Offline Postgres (PGlite) checks for the Loyalty Supabase migrations.",
+  "scripts": {
+    "test": "node smoke.mjs && node rls.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.2.0"
+  }
+}
