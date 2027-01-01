@@ -106,7 +106,7 @@ export function LoginPage() {
         </Button>
         <p className="text-center text-sm text-muted-foreground">
           New here?{' '}
-          <Link to="/register" className="font-semibold text-coffee-800 hover:underline">
+          <Link to="/signup" className="font-semibold text-coffee-800 hover:underline">
             Create a customer account
           </Link>
         </p>

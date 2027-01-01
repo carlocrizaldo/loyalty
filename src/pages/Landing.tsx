@@ -53,7 +53,7 @@ export function Landing() {
               Sign in
             </Button>
           </Link>
-          <Link to="/register" className="hidden sm:block">
+          <Link to="/signup" className="hidden sm:block">
             <Button size="sm">Join free</Button>
           </Link>
         </div>
@@ -81,7 +81,7 @@ export function Landing() {
             voucher in one place. No paper cards to lose.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Link to="/register">
+            <Link to="/signup">
               <Button size="lg">Create your free account</Button>
             </Link>
             <Link to="/login">

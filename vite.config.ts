@@ -6,7 +6,7 @@ import { fileURLToPath, URL } from 'node:url'
 // Base path:
 //  - GitHub project page:  /loyalty/   (default)
 //  - Custom domain:        /           (set VITE_BASE=/ in the build environment)
-const base = process.env.VITE_BASE ?? '/loyalty/'
+const base = process.env.VITE_BASE ?? '/'
 
 export default defineConfig({
   base,
