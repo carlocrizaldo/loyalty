@@ -1,7 +1,23 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { fileURLToPath, URL } from 'node:url'
+import { copyFileSync, writeFileSync } from 'node:fs'
+
+// GitHub Pages serves 404.html for unknown paths. Making it a copy of the
+// current index.html keeps deep links (e.g. /customer/dashboard) working after
+// a refresh, and guarantees it references the hashed bundle of THIS build.
+function spaFallback(): Plugin {
+  return {
+    name: 'spa-404-fallback',
+    apply: 'build',
+    closeBundle() {
+      const dist = fileURLToPath(new URL('./dist', import.meta.url))
+      copyFileSync(`${dist}/index.html`, `${dist}/404.html`)
+      writeFileSync(`${dist}/.nojekyll`, '')
+    },
+  }
+}
 
 // Base path:
 //  - GitHub project page:  /loyalty/   (default)
@@ -12,6 +28,7 @@ export default defineConfig({
   base,
   plugins: [
     react(),
+    spaFallback(),
     VitePWA({
       strategies: 'injectManifest',
       srcDir: 'src',

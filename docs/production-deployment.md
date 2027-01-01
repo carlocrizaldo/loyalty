@@ -5,7 +5,9 @@ database changes go through the manual Supabase workflow or the CLI.
 
 ## 1. Repositories and Pages
 
-1. Create the GitHub repository (e.g. `xeqzgaming/loyalty`) and push `main`.
+1. The repository is `carlocrizaldo/loyalty`; production is served at
+   `https://loyalty.droolymacaroni.com` (custom domain, `CNAME` on the
+   `gh-pages` branch).
 2. **Settings → Pages → Build and deployment**: Source = **GitHub Actions**.
 3. **Settings → Environments**: create `github-pages` (auto-created on first
    run) and `production`; add required reviewers to `production` so backend
@@ -18,15 +20,21 @@ database changes go through the manual Supabase workflow or the CLI.
    | `VITE_SUPABASE_URL` | `https://<ref>.supabase.co` |
    | `VITE_SUPABASE_PUBLISHABLE_KEY` | anon/publishable key |
    | `VITE_VAPID_PUBLIC_KEY` | VAPID public key |
-   | `VITE_BASE` | `/loyalty/` (or `/` for a user/org site repo) |
+   | `VITE_BASE` | `/` for `loyalty.droolymacaroni.com` (use `/loyalty/` only for an uncustomised project page) |
 
    **Secrets** (used only by `supabase.yml`): `SUPABASE_ACCESS_TOKEN`,
    `SUPABASE_DB_PASSWORD`.
 
 5. Push to `main` → `.github/workflows/deploy.yml` runs install → lint → test
-   → build → upload artifact → deploy. The workflow copies `dist/index.html`
-   to `dist/404.html` so deep links such as `/loyalty/customer/dashboard`
-   resolve on refresh; the service worker keeps the same fallback offline.
+   → build → upload artifact → deploy. The build itself copies `dist/index.html`
+   to `dist/404.html` (vite plugin `spa-fallback`) so deep links such as
+   `/customer/dashboard` resolve on refresh with the current bundle; the service
+   worker keeps the same fallback offline.
+
+   For a manual local build, create a git-ignored `.env.local` with
+   `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` and `VITE_VAPID_PUBLIC_KEY`
+   — without them the bundle bakes in empty values and the app shows
+   "Backend not configured". Never commit it.
 6. Pull requests run `.github/workflows/ci.yml` (lint, typecheck, test, build)
    without deploying.
 
